@@ -43,5 +43,57 @@ public class Student {
         return true;
     }
 
+    /**
+     * Removes the input course from registeredCourses and removes the student from the course's registeredStudents
+     * @param course The input course
+     * @return False if the input course was not in registeredCourses else return true
+     */
+    public boolean dropCourse(Course course) {
+        if (!registeredCourses.contains(course)) {
+            return false;
+        }
 
+        registeredCourses.remove(course);
+        course.getStudents().remove(this);
+
+        return true;
+    }
+
+    public Student(String studentName, Gender gender, Address address, Department department) {
+        this.studentId = String.format("S%06d", nextId++);
+        this.studentName = studentName;
+        this.gender = gender;
+        this.address = address;
+        this.department = department;
+        this.registeredCourses = new ArrayList<>();
+    }
+
+    public String toSimplifiedString() {
+        return "Student{" +
+                "studentId='" + studentId + '\'' +
+                ", studentName='" + studentName + '\'' +
+                ", departmentName='" + department.getDepartmentName() + '\'' +
+                '}';
+    }
+
+    @Override
+    public String toString() {
+        String message = "Student{" +
+                "studentId='" + studentId + '\'' +
+                ", studentName='" + studentName + '\'' +
+                ", gender=" + gender +
+                ", address=" + address +
+                ", department=" + department +
+                ", registeredCourses=[";
+
+        for (Course course : registeredCourses) {
+            message += "courseId='" + course.getCourseId() + '\'' +
+                 "courseName='" + course.getCourseName() + '\'' +
+                 "departmentName='" + course.getDepartment().getDepartmentName() + '\'' + ", ";
+        }
+
+        message += ']';
+
+        return message;
+    }
 }
