@@ -34,7 +34,7 @@ public class Student {
         }
 
         registeredCourses.add(course);
-        course.getStudents().add(this);
+        course.getRegisteredStudents().add(this);
 
         for (Assignment assignment : course.getAssignments()) {
             assignment.getScores().add(null);
@@ -54,7 +54,7 @@ public class Student {
         }
 
         registeredCourses.remove(course);
-        course.getStudents().remove(this);
+        course.getRegisteredStudents().remove(this);
 
         return true;
     }

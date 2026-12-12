@@ -7,10 +7,17 @@ import java.util.Random;
 
 public class Assignment {
     private String assignmentId;
-    private String assignmentName;
-    private double weight;
+    @Getter private String assignmentName;
+    @Getter private double weight;
     @Getter private ArrayList<Integer> scores;
     private static int nextId = 1;
+
+    public Assignment(String assignmentName, double weight, ArrayList<Integer> scores) {
+        this.assignmentId = String.format("%02d", nextId++);
+        this.assignmentName = assignmentName;
+        this.weight = weight;
+        this.scores = scores;
+    }
 
     /**
      * Returns the average score of the assignment
@@ -27,17 +34,19 @@ public class Assignment {
     }
 
     /**
-     * Adds a random score in scores
+     * Generates random scores for all students in the assignment
      */
     public void generateRandomScore() {
         Random random = new Random();
-        scores.add(switch (random.nextInt(0, 11)) {
-            case 0 -> random.nextInt(0, 60);
-            case 1, 2 -> random.nextInt(60, 70);
-            case 3, 4 -> random.nextInt(70, 90);
-            case 5, 6, 7, 8 -> random.nextInt(80, 90);
-            case 9, 10 -> random.nextInt(90, 101);
-            default -> 0;
-        });
+        for (int i = 0; i < scores.size(); i++) {
+            scores.set(i, switch (random.nextInt(0, 11)) {
+                case 0 -> random.nextInt(0, 60);
+                case 1, 2 -> random.nextInt(60, 70);
+                case 3, 4 -> random.nextInt(70, 90);
+                case 5, 6, 7, 8 -> random.nextInt(80, 90);
+                case 9, 10 -> random.nextInt(90, 101);
+                default -> 0;
+            });
+        }
     }
 }
