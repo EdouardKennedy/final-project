@@ -3,6 +3,7 @@ package org.example;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
+import util.Util;
 
 import java.util.ArrayList;
 
@@ -21,7 +22,8 @@ public class Course {
 
     public Course(String courseName, double credits, Department department) {
         this.courseId = String.format("C-%s-%02d", department.getDepartmentId(), nextId++);
-        this.courseName = courseName;
+        Util util = new Util();
+        this.courseName = util.toTitleCase(courseName);
         this.credits = credits;
         this.department = department;
         this.assignments = new ArrayList<>();
@@ -134,10 +136,10 @@ public class Course {
         }
 
         System.out.printf("\n%8s%-13s", "", "Average");
-        for (int i = 0; i < assignments.size(); i++) {
+        for (Assignment assignment : assignments) {
             int average = 0;
             for (int j = 0; j < registeredStudents.size(); j++) {
-                average += assignments.get(i).getScores().get(j);
+                average += assignment.getScores().get(j);
             }
             average /= registeredStudents.size();
             System.out.printf("%15d", average);

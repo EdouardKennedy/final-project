@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.util.ArrayList;
+import util.Util;
 
 @EqualsAndHashCode
 @Getter
@@ -61,7 +62,8 @@ public class Student {
 
     public Student(String studentName, Gender gender, Address address, Department department) {
         this.studentId = String.format("S%06d", nextId++);
-        this.studentName = studentName;
+        Util util = new Util();
+        this.studentName = util.toTitleCase(studentName);
         this.gender = gender;
         this.address = address;
         this.department = department;
