@@ -41,6 +41,8 @@ public class Student {
             assignment.getScores().add(null);
         }
 
+        course.getFinalScores().add(null);
+
         return true;
     }
 
@@ -54,6 +56,12 @@ public class Student {
             return false;
         }
 
+        int studentIdx = course.getRegisteredStudents().indexOf(this);
+        course.getFinalScores().remove(studentIdx);
+        for (Assignment assignment : course.getAssignments()) {
+            assignment.getScores().remove(studentIdx);
+        }
+
         registeredCourses.remove(course);
         course.getRegisteredStudents().remove(this);
 
@@ -62,8 +70,7 @@ public class Student {
 
     public Student(String studentName, Gender gender, Address address, Department department) {
         this.studentId = String.format("S%06d", nextId++);
-        Util util = new Util();
-        this.studentName = util.toTitleCase(studentName);
+        this.studentName = Util.toTitleCase(studentName);
         this.gender = gender;
         this.address = address;
         this.department = department;

@@ -22,8 +22,7 @@ public class Course {
 
     public Course(String courseName, double credits, Department department) {
         this.courseId = String.format("C-%s-%02d", department.getDepartmentId(), nextId++);
-        Util util = new Util();
-        this.courseName = util.toTitleCase(courseName);
+        this.courseName = Util.toTitleCase(courseName);
         this.credits = credits;
         this.department = department;
         this.assignments = new ArrayList<>();
@@ -35,7 +34,7 @@ public class Course {
      * Returns true if the sum of the weight of all assignments is 100 else return false
      * @return True if the sum of the weight of all assignments is 100 else return false
      */
-    private boolean isAssignmentWeightValid() {
+    public boolean isAssignmentWeightValid() {
         double sum = 0;
 
         for (Assignment assignment : assignments) {
@@ -137,12 +136,7 @@ public class Course {
 
         System.out.printf("\n%8s%-13s", "", "Average");
         for (Assignment assignment : assignments) {
-            int average = 0;
-            for (int j = 0; j < registeredStudents.size(); j++) {
-                average += assignment.getScores().get(j);
-            }
-            average /= registeredStudents.size();
-            System.out.printf("%15d", average);
+            System.out.printf("%15d", (int) assignment.calcAssignmentAvg());
         }
     }
 

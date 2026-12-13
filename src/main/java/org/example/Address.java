@@ -42,7 +42,7 @@ public class Address {
      * @param postalCode The postal code to check
      * @return True if the postal code valid else returns false
      */
-    private static boolean isPostalCodeValid(String postalCode) {
+    public static boolean isPostalCodeValid(String postalCode) {
         if (postalCode.length() != 6) {
             return false;
         }

@@ -18,8 +18,7 @@ public class Department {
     public Department(String departmentName) {
         this.departmentId = String.format("D%02d", nextId++);
         if (isDepartmentNameValid(departmentName)) {
-            Util util = new Util();
-            this.departmentName = util.toTitleCase(departmentName);
+            this.departmentName = Util.toTitleCase(departmentName);
         } else {
             this.departmentName = null;
         }
@@ -30,7 +29,7 @@ public class Department {
      * @param departmentName The department name to check
      * @return True if the name is valid else returns false
      */
-    private static boolean isDepartmentNameValid(String departmentName) {
+    public static boolean isDepartmentNameValid(String departmentName) {
         for (char c : departmentName.toCharArray()) {
             if (!Character.isLetter(c) && c != ' ') {
                 return false;
