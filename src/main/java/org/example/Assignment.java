@@ -1,23 +1,19 @@
 package org.example;
 
 import lombok.Getter;
+import lombok.Setter;
 
 import java.util.ArrayList;
 import java.util.Random;
 
+@Getter
+@Setter
 public class Assignment {
     private String assignmentId;
-    @Getter private String assignmentName;
-    @Getter private double weight;
-    @Getter private ArrayList<Integer> scores;
-    private static int nextId = 1;
-
-    public Assignment(String assignmentName, double weight, ArrayList<Integer> scores) {
-        this.assignmentId = String.format("%02d", nextId++);
-        this.assignmentName = assignmentName;
-        this.weight = weight;
-        this.scores = scores;
-    }
+    private String assignmentName;
+    private double weight;
+    private ArrayList<Integer> scores;
+    public static int nextId = 1;
 
     /**
      * Returns the average score of the assignment
@@ -48,5 +44,14 @@ public class Assignment {
                 default -> 0;
             });
         }
+    }
+
+    @Override
+    public String toString() {
+        return "Assignment{" +
+                "assignmentId='" + assignmentId + '\'' +
+                ", assignmentName='" + assignmentName + '\'' +
+                ", weight=" + weight +
+                '}';
     }
 }

@@ -1,4 +1,3 @@
-import org.example.Address;
 import org.example.Department;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;

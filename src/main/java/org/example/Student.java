@@ -98,7 +98,7 @@ public class Student {
         for (Course course : registeredCourses) {
             message += "courseId='" + course.getCourseId() + '\'' +
                  "courseName='" + course.getCourseName() + '\'' +
-                 "departmentName='" + course.getDepartment().getDepartmentName() + '\'' + ", ";
+                 "departmentName='" + course.getDepartment().getDepartmentName() + '\'';
         }
 
         message += ']';

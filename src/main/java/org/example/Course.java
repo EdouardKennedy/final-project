@@ -55,6 +55,7 @@ public class Course {
         }
 
         registeredStudents.add(student);
+        student.getRegisteredCourses().add(this);
 
         for (Assignment assignment : assignments) {
             assignment.getScores().add(null);
@@ -95,7 +96,11 @@ public class Course {
             scores.add(null);
         }
 
-        Assignment assignment = new Assignment(assignmentName, weight, scores);
+        Assignment assignment = new Assignment();
+        assignment.setAssignmentId(String.format("%02d", Assignment.nextId++));
+        assignment.setAssignmentName(assignmentName);
+        assignment.setWeight(weight);
+        assignment.setScores(scores);
         assignments.add(assignment);
 
         return true;
@@ -138,6 +143,7 @@ public class Course {
         for (Assignment assignment : assignments) {
             System.out.printf("%15d", (int) assignment.calcAssignmentAvg());
         }
+        System.out.println();
     }
 
     public String toSimplifiedString() {
@@ -163,12 +169,12 @@ public class Course {
         for (Student student : registeredStudents) {
             message += "studentId='" + student.getStudentId() + '\'' +
                     "studentName='" + student.getStudentName() + '\'' +
-                    "departmentName='" + student.getDepartment().getDepartmentName() + '\'' + ", ";
+                    "departmentName='" + student.getDepartment().getDepartmentName() + '\'';
         }
 
         message += ']';
 
-        message += "isAssignmentWeightValid : " + isAssignmentWeightValid();
+        message += ", isAssignmentWeightValid : " + isAssignmentWeightValid();
 
         return message;
     }
